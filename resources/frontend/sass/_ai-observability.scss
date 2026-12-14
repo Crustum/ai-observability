@@ -1,0 +1,366 @@
+
+html {
+    min-width: 0;
+}
+
+body {
+    padding-bottom: 0;
+}
+
+.ai-observability-shell {
+    height: 100vh;
+    min-height: 100vh;
+    overflow: hidden;
+}
+
+.ai-observability-main {
+    min-width: 0;
+    background: $main-bg;
+}
+
+.card,
+.observability-thread {
+    min-width: 0;
+    max-width: 100%;
+}
+
+.ai-observability-sidebar {
+    width: 18rem;
+    min-height: 100vh;
+    background: $sidebar-bg;
+    transition: width 200ms;
+}
+
+.ai-observability-sidebar.is-collapsed {
+    width: 3.5rem;
+}
+
+.ai-observability-sidebar.is-collapsed .sidebar-top {
+    justify-content: center;
+    padding-left: 0.5rem;
+    padding-right: 0.5rem;
+}
+
+.ai-observability-sidebar.is-collapsed .nav-link {
+    justify-content: center;
+}
+
+.ai-observability-sidebar.is-collapsed .nav-item svg,
+.ai-observability-sidebar.is-collapsed .nav-item button.nav-link svg,
+.ai-observability-sidebar.is-collapsed .nav-item a.nav-link svg {
+    margin-right: 0;
+}
+
+.sidebar .nav-item .ai-observability-dropdown {
+    display: block;
+    width: 100%;
+}
+
+.ai-observability-sidebar.is-collapsed .nav-item button.nav-link {
+    padding-left: 0;
+    padding-right: 0;
+    text-align: center;
+}
+
+.sidebar .nav-item button.nav-link {
+    width: 100%;
+    color: $sidebar-nav-color;
+    padding: 0.5rem 0.75rem;
+    margin-bottom: 4px;
+    border: none;
+    border-radius: $border-radius-lg;
+    background: transparent;
+    text-align: left;
+    cursor: pointer;
+
+    svg {
+        width: 1.25rem;
+        height: 1.25rem;
+        margin-right: 15px;
+    }
+
+    &:hover {
+        background-color: $sidebar-nav-hover-bg;
+        color: $sidebar-nav-hover-color;
+    }
+}
+
+.workspace-nav .workspace-title {
+    padding-bottom: 0;
+    margin-bottom: 0.25rem;
+}
+
+.workspace-nav .nav-item a,
+.workspace-nav .nav-item button.nav-link {
+    margin-bottom: 2px;
+    padding-top: 0.375rem;
+    padding-bottom: 0.375rem;
+}
+
+// Info panel tabs: muted bar, card active tab, muted text that brightens
+// on hover — never primary pills.
+.info-tabs {
+    gap: 0.25rem;
+    padding: 0.25rem;
+    border-radius: 0.5rem;
+    background: $tab-track-bg;
+}
+
+.info-tabs .nav-item {
+    flex: 1 1 0%;
+}
+
+.info-tabs .nav-link {
+    width: 100%;
+    padding: 0.375rem 0.75rem;
+    border-radius: 0.375rem;
+    font-size: 0.875rem;
+    text-align: center;
+    color: $text-muted;
+    background: transparent;
+    transition: color 150ms;
+
+    &:hover {
+        color: $body-color;
+        background: transparent;
+    }
+
+    &.active {
+        color: $body-color;
+        background: $card-bg;
+    }
+}
+
+// Collapsed rail: workspace entries behave like the sidebar toggle
+// (centered icon buttons with no background) and brighten on hover.
+.ai-observability-sidebar.is-collapsed .workspace-nav {
+    padding-left: 0.5rem;
+    padding-right: 0.5rem;
+}
+
+.ai-observability-sidebar.is-collapsed .workspace-nav .nav-link {
+    width: 1.75rem;
+    height: 1.75rem;
+    margin: 0 auto 4px;
+    padding: 0;
+    justify-content: center;
+    border-radius: 0.375rem;
+    background: transparent;
+    color: $sidebar-nav-color;
+
+    // The house button rule locks svg fill to gray; follow the link color
+    // instead so the icon brightens together with it. Stroke icons keep
+    // their transparent fill.
+    svg {
+        fill: currentColor;
+
+        &[stroke='currentColor'] {
+            fill: none;
+        }
+    }
+
+    &:hover {
+        background: transparent;
+        color: $sidebar-nav-hover-color;
+    }
+
+    &.active {
+        background: transparent;
+        color: $sidebar-nav-active-color;
+    }
+}
+
+.workspace-nav .nav {
+    gap: 0;
+}
+
+.table {
+    --bs-table-color: #{$body-color};
+    --bs-table-striped-color: #{$body-color};
+    --bs-table-hover-color: #{$body-color};
+    color: $body-color;
+}
+
+// Hover card listing the hidden tools. Real DOM (not attr() content) so the
+// header stays muted while the names stay bright.
+.tool-tip {
+    position: relative;
+}
+
+.tool-tip-card {
+    display: none;
+    position: absolute;
+    bottom: calc(100% + 6px);
+    left: 0;
+    z-index: 60;
+    min-width: 10rem;
+    max-width: 16rem;
+    padding: 0.5rem 0.75rem;
+    flex-direction: column;
+    gap: 0.375rem;
+    font-size: 0.75rem;
+    line-height: 1.6;
+    text-align: left;
+    color: $body-color;
+    background: $card-bg;
+    border: 1px solid $border-color;
+    border-radius: 0.375rem;
+    box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.25);
+    pointer-events: none;
+}
+
+.tool-tip:hover .tool-tip-card,
+.tool-tip:focus-visible .tool-tip-card {
+    display: flex;
+}
+
+.tool-tip-title {
+    color: $text-muted;
+}
+
+// Menu trigger hover follows the theme card surface.
+.ai-observability-menu-trigger:hover {
+    background: $card-bg-secondary;
+}
+
+.dropdown-menu .dropdown-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.dropdown-menu .dropdown-item svg.icon {
+    flex-shrink: 0;
+}
+
+.info-row-value {
+    background: $card-bg-secondary;
+    color: $body-color;
+    overflow-wrap: break-word;
+    word-break: break-word;
+}
+
+code {
+    background: $card-bg-secondary;
+    color: $body-color;
+    border-radius: 0.25rem;
+    padding: 0.1rem 0.3rem;
+    overflow-wrap: break-word;
+}
+
+pre code {
+    background: transparent;
+    padding: 0;
+}
+
+// Long mono identifiers (trace IDs, agent classes, model names) must wrap
+// inside narrow table columns on zoom instead of overlaying the next column.
+.table td code {
+    overflow-wrap: anywhere;
+    word-break: break-all;
+}
+
+.span-row:hover {
+    background: $card-bg-secondary;
+}
+
+.span-bar {
+    background: $tab-track-bg;
+}
+
+.span-drawer {
+    background: $body-bg;
+    border-left: 1px solid $border-color;
+}
+
+// Theme-compiled MarkdownView surfaces. Component <style> blocks compile once
+// into app.js, so anything theme-dependent lives here where SCSS vars resolve
+// per scheme. (Raw var(--bs-*) values never switch: Bootstrap scopes dark
+// values under [data-bs-theme], which this app does not set.)
+.md-body,
+.md-source {
+    background: $card-bg;
+    border: 1px solid $border-color;
+    color: $body-color;
+}
+
+.md-body blockquote {
+    border-left: 3px solid $border-color;
+    color: $text-muted;
+}
+
+.md-body th,
+.md-body td {
+    border: 1px solid $table-border-color;
+}
+
+.md-body a {
+    color: $primary;
+}
+
+.md-body code:not(pre code) {
+    background: $tab-track-bg;
+}
+
+.history-filters .form-control-with-icon {
+    position: relative;
+}
+
+.history-filters .form-control-with-icon .icon-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: absolute;
+    top: 0;
+    left: 0.75rem;
+    bottom: 0;
+    z-index: 1;
+    pointer-events: none;
+}
+
+.history-filters .form-control-with-icon .icon-wrapper .icon {
+    fill: $text-muted;
+
+    &[stroke='currentColor'] {
+        fill: none;
+    }
+}
+
+.history-filters .form-control-with-icon .form-control {
+    padding-left: 2.25rem;
+    font-size: 0.875rem;
+    border-radius: 9999px;
+}
+
+// Filter grid controls share the search field look: pill radius, same type
+// size, description carried by the in-field placeholder option.
+.trace-filter-bar #trace-filters .form-select,
+.trace-filter-bar #trace-filters .form-control {
+    font-size: 0.875rem;
+    border-radius: 9999px;
+}
+
+.ai-observability-icon-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.75rem;
+    height: 1.75rem;
+    padding: 0;
+    border: 0;
+    border-radius: 0.375rem;
+    background: transparent;
+    appearance: none;
+    color: var(--bs-secondary-color);
+    cursor: pointer;
+}
+
+.ai-observability-icon-btn:hover {
+    background: $card-bg-secondary;
+    color: $body-color;
+}
+
+.stroke-primary {
+    stroke: $primary;
+    fill: none;
+}

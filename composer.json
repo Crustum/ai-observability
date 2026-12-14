@@ -1,0 +1,86 @@
+{
+    "name": "crustum/ai-observability",
+    "description": "AI observability for CakePHP applications using crustum/cakephp-ai (traces, spans, token usage and estimated costs)",
+    "type": "cakephp-plugin",
+    "license": "MIT",
+    "keywords": [
+        "cakephp",
+        "crustum",
+        "cakephp-ai",
+        "ai-observability"
+    ],
+    "authors": [
+        {
+            "name": "Evgeny Tomenko",
+            "homepage": "https://github.com/skie"
+        }
+    ],
+    "require": {
+        "php": ">=8.4",
+        "cakephp/cakephp": "^5.4",
+        "composer-runtime-api": "^2.2",
+        "crustum/cakephp-ai": "^2.2",
+        "crustum/cakephp-queue": "^1.4"
+    },
+    "require-dev": {
+        "cakedc/cakephp-phpstan": "^4.3",
+        "cakephp/cakephp-codesniffer": "^5.3",
+        "cakephp/migrations": "^4.0 || ^5.0",
+        "phpunit/phpunit": "^11.1 || ^12.5 || ^13.0",
+        "phpstan/phpstan": "^2.3",
+        "crustum/plugin-manifest": "^1.2",
+        "rector/rector": "^2.7"
+    },
+    "suggest": {
+        "crustum/plugin-manifest": "CakePHP plugin installer"
+    },
+    "autoload": {
+        "psr-4": {
+            "Crustum\\AiObservability\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Crustum\\AiObservability\\Test\\": "tests/",
+            "TestApp\\": "tests/TestApp/"
+        }
+    },
+    "scripts": {
+        "check": [
+            "@cs-check",
+            "@rector-check",
+            "@test",
+            "@analyse"
+        ],
+        "fix": [
+            "@cs-fix",
+            "@rector-fix",
+            "@cs-fix",
+            "@analyse"
+        ],
+        "analyse": [
+            "@stan"
+        ],
+        "cs-check": "phpcs -p --standard=phpcs.xml src/ tests/",
+        "cs-fix": "phpcbf --standard=phpcs.xml src/ tests/",
+        "test": "phpunit",
+        "test:unit": "phpunit --testsuite=Unit",
+        "test:feature": "phpunit --testsuite=Feature",
+        "rector-check": "vendor/bin/rector process --dry-run",
+        "rector-fix": "vendor/bin/rector process",
+        "stan": "phpstan analyse src/",
+        "stan-baseline": "phpstan analyse --generate-baseline"
+    },
+    "extra": {
+        "installer-name": "AiObservability"
+    },
+    "config": {
+        "allow-plugins": {
+            "dealerdirect/phpcodesniffer-composer-installer": true,
+            "cakephp/plugin-installer": true,
+            "php-http/discovery": false
+        }
+    },
+    "minimum-stability": "dev",
+    "prefer-stable": true
+}
